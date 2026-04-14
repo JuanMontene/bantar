@@ -1,3 +1,13 @@
+:root {
+  --color-primario: #ff82a0;       /* rosa — botones, acentos principales */
+  --color-primario-oscuro: #ff003d;/* rosa fuerte — hover, énfasis */
+  --color-acento: #ea899a;         /* rosa suave — links de nav activos */
+  --color-borde: #ebebeb;          /* gris claro — bordes sutiles */
+  --color-focus: #ff6384;          /* rosa vivo — focus de formularios */
+  --color-negro: #000000;
+  --color-blanco: #ffffff;
+}
+
 * {
   margin: 0;
   padding: 0;

@@ -1,0 +1,846 @@
+/* ============================================================
+   VARIABLES
+   ============================================================ */
+:root {
+  --azul:        #192e7c;
+  --naranja:     #e56500;
+  --azul-suave:  #eef3f9;
+  --gris:        #b4b4b4;
+  --blanco:      #ffffff;
+  --negro:       #000000;
+  --sombra-card: 15px 15px 30px 0 #eef3f9, -15px -15px 30px 0 #eef3f9;
+}
+
+/* ============================================================
+   RESET / BASE
+   ============================================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  font-size: 16px;
+  color: var(--negro);
+  background: var(--blanco);
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease,
+              color 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,.15);
+}
+
+/* Naranja — se eleva y oscurece levemente */
+.btn--orange {
+  background-color: var(--naranja);
+  color: var(--blanco);
+  border: none;
+}
+.btn--orange:hover {
+  background-color: #c95a00;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(229, 101, 0, .40);
+}
+.btn--orange:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(229, 101, 0, .30);
+}
+
+/* Outline — se rellena con el color azul al hacer hover */
+.btn--outline {
+  background: transparent;
+  color: var(--azul);
+  border: 2px solid var(--azul);
+}
+.btn--outline:hover {
+  background-color: var(--azul);
+  color: var(--blanco);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(25, 46, 124, .25);
+}
+.btn--outline:active {
+  transform: translateY(0);
+}
+
+/* Azul sólido (tarjetas de producto) */
+.btn--blue {
+  background-color: var(--azul);
+  color: var(--blanco);
+  border: none;
+}
+.btn--blue:hover {
+  background-color: #112268;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(25, 46, 124, .30);
+}
+.btn--blue:active { transform: translateY(0); }
+
+.btn--sm {
+  font-size: 16px;
+  padding: 9px 20px;
+  border-radius: 4px;
+}
+.btn__icon { flex-shrink: 0; }
+
+/* ============================================================
+   TÍTULOS DE SECCIÓN
+   ============================================================ */
+.section-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--azul);
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.section-title__deco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Línea larga y delgada — gris de fondo */
+.deco-line--long {
+  width: 238px;
+  height: 2px;
+  background-color: #d0d0d0;
+  border-radius: 0;
+}
+/* Línea corta y gruesa — naranja encima, sin bordes redondeados */
+.deco-line--short {
+  width: 80px;
+  height: 8px;
+  background-color: var(--naranja);
+  margin-top: -5px;
+  border-radius: 0;
+}
+
+.section-subtitle {
+  font-size: 18px;
+  color: var(--azul);
+  text-align: center;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--blanco);
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.header__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 90px;
+  display: flex;
+  align-items: stretch;       /* stretch para que los items ocupen toda la altura */
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;        /* logo centrado verticalmente */
+}
+
+.header__logo-img {
+  height: 65px;
+  width: auto;
+}
+
+/* Nav desktop */
+.header__nav {
+  display: flex;
+  align-items: stretch;
+}
+
+.header__nav-list {
+  display: flex;
+  align-items: stretch;
+  gap: 36px;
+}
+
+.header__nav-list li {
+  display: flex;
+  align-items: stretch;
+}
+
+.header__nav-link {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  color: var(--negro);
+  position: relative;
+  transition: color 0.2s;
+}
+.header__nav-link:hover { color: var(--naranja); }
+
+.header__nav-link--active {
+  color: var(--naranja);
+}
+.header__nav-link--active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -10px;
+  width: calc(100% + 20px); /* 10px extra a cada lado */
+  height: 3px;
+  background: var(--naranja);
+  border-radius: 2px;
+}
+
+/* Burger */
+.header__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.header__burger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--azul);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.header__burger--active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.header__burger--active span:nth-child(2) { opacity: 0; }
+.header__burger--active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ============================================================
+   HERO BANNER
+   ============================================================ */
+.hero {
+  position: relative;
+  height: 419px;
+  overflow: hidden;
+}
+
+.hero__bg,
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.hero__title {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--azul);
+  line-height: 1.15;
+  max-width: 620px;
+  margin-bottom: 16px;
+}
+
+.hero__subtitle-bold {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--azul);
+  margin-bottom: 4px;
+}
+
+.hero__subtitle {
+  font-size: 18px;
+  color: var(--azul);
+  margin-bottom: 24px;
+}
+
+.hero__buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   SECCIÓN INTRO
+   ============================================================ */
+.section-intro {
+  padding: 52px 0 36px;
+}
+
+/* ============================================================
+   TARJETAS DE PRODUCTO
+   ============================================================ */
+.products {
+  padding-bottom: 60px;
+}
+
+.products__grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.product-card {
+  background: var(--blanco);
+  border-radius: 7px;
+  /* sombra suave exterior igual al diseño Figma + sombra visible para dar profundidad */
+  box-shadow:
+    15px 15px 30px 0 #eef3f9,
+    -15px -15px 30px 0 #eef3f9,
+    0 6px 24px rgba(0, 0, 0, .10);
+  width: 322px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    15px 15px 30px 0 #eef3f9,
+    -15px -15px 30px 0 #eef3f9,
+    0 14px 32px rgba(0, 0, 0, .14);
+}
+
+.product-card__img-wrap {
+  width: 100%;
+  height: 179px;
+  overflow: hidden;
+  /* sombra inferior que separa la imagen del cuerpo de la card */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
+  position: relative;
+  z-index: 1;
+}
+
+.product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.product-card:hover .product-card__img {
+  transform: scale(1.04); /* zoom sutil en la imagen al hacer hover */
+}
+
+.product-card__body {
+  padding: 20px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.product-card__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--azul);
+}
+
+.product-card__desc {
+  font-size: 14px;
+  color: var(--negro);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   ¿POR QUÉ ELEGIR BANTAR?
+   ============================================================ */
+.section-why {
+  padding: 36px 0 0;
+}
+
+/* Título con líneas grises de lado a lado */
+.section-why__header {
+  display: flex;
+  align-items: center;
+  gap: 30px;               /* 30px entre el título y cada línea */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  margin-bottom: 40px;     /* 40px de distancia hasta la barra de beneficios */
+}
+
+.section-why__line {
+  flex: 1;
+  height: 2px;
+  background-color: #d0d0d0;
+}
+
+.section-why__title {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--azul);
+  white-space: nowrap;     /* evita que el título haga salto de línea */
+}
+
+.benefits-band {
+  background-color: var(--azul-suave);
+  margin-top: 32px;
+  padding: 28px 0;
+}
+
+.benefits-card {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.benefit {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  background: var(--blanco);
+  border-radius: 7px;
+  box-shadow: 0 5px 20px 0 rgba(161,192,213,.26);
+  padding: 24px 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.benefit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px 0 rgba(161,192,213,.40);
+}
+
+.benefit__icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.benefit__label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--azul);
+  white-space: nowrap;
+}
+
+.benefit__divider { display: none; }
+
+/* ============================================================
+   NUESTROS CLIENTES
+   ============================================================ */
+.clients {
+  padding: 52px 0 64px;
+  background-color: var(--blanco);
+}
+
+/* Título con líneas laterales — reutiliza el mismo patrón de section-why */
+.clients__header {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  margin-bottom: 48px;
+}
+
+.clients__logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.clients__logos li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clients__logo {
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.55;
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+.clients__logo:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* Escalonado: extremos pequeños → centro grande */
+.clients__logos li:nth-child(1) .clients__logo,
+.clients__logos li:nth-child(5) .clients__logo { height: 35px; }
+
+.clients__logos li:nth-child(2) .clients__logo,
+.clients__logos li:nth-child(4) .clients__logo { height: 48px; }
+
+.clients__logos li:nth-child(3) .clients__logo { height: 66px; }
+
+/* ============================================================
+   CTA BANNER FINAL
+   ============================================================ */
+.cta-banner {
+  position: relative;
+  height: 193px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-banner__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cta-banner__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.cta-banner__text {
+  font-size: 26px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--azul);
+}
+
+.cta-banner__line {
+  width: 238px;
+  height: 2px;
+  background: var(--naranja);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--blanco);
+}
+
+.footer__top-line {
+  height: 4px;
+  background: var(--azul);
+}
+
+.footer__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer__logo-img {
+  height: 90px;
+  width: auto;
+}
+
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer__contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__contact-icon-svg { flex-shrink: 0; }
+
+.footer__contact-link,
+.footer__contact-text {
+  font-size: 15px;
+  color: var(--negro);
+}
+.footer__contact-link:hover { color: var(--naranja); }
+
+.footer__bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid #e8e8e8;
+}
+
+.footer__nav {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.footer__nav-link {
+  font-size: 18px;
+  color: var(--gris);
+  transition: color 0.2s;
+}
+.footer__nav-link:hover { color: var(--azul); }
+
+.footer__copy {
+  font-size: 13px;
+  color: var(--gris);
+}
+
+/* ============================================================
+   MENÚ MÓVIL OVERLAY
+   ============================================================ */
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .mobile-menu {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: var(--blanco);
+    padding: 28px 24px 40px;
+    overflow-y: auto;
+    /* Estado cerrado */
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.96);
+    transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+  }
+
+  .mobile-menu--open {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+  }
+
+  /* Botón cerrar */
+  .mobile-menu__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--negro);
+    transition: color 0.2s;
+  }
+  .mobile-menu__close:hover { color: var(--naranja); }
+
+  /* Logo */
+  .mobile-menu__logo {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+    margin-bottom: 40px;
+  }
+  .mobile-menu__logo-img { height: 100px; width: auto; }
+
+  /* Links de navegación */
+  .mobile-menu__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mobile-menu__link {
+    display: block;
+    padding: 10px 0;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--negro);
+    transition: color 0.2s;
+  }
+  .mobile-menu__link:hover { color: var(--naranja); }
+
+  .mobile-menu__link--active {
+    color: var(--naranja);
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 6px;
+  }
+  .mobile-menu__link--active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 2px;
+    background-color: var(--naranja);
+    border-radius: 2px;
+  }
+
+  /* Contacto */
+  .mobile-menu__contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 48px;
+  }
+
+  .mobile-menu__contact-link {
+    font-size: 14px;
+    font-weight: 300;
+    color: #b4b4b4;
+    text-align: center;
+    transition: color 0.2s;
+  }
+  a.mobile-menu__contact-link:hover { color: var(--naranja); }
+}
+
+/* ============================================================
+   WHATSAPP FLOTANTE
+   ============================================================ */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  z-index: 999;
+  width: 52px;
+  height: 52px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  transition: transform 0.2s;
+}
+.whatsapp-btn:hover { transform: scale(1.1); }
+
+/* ============================================================
+   RESPONSIVE — TABLET
+   ============================================================ */
+@media (max-width: 900px) {
+  /* Hero — altura fija para que justify-content: center funcione en el contenido */
+  .hero { height: 420px; }
+  .hero__content { justify-content: center; }
+  .hero__title { font-size: 36px; }
+
+  .product-card { width: 280px; }
+
+  /* Cuadrícula 2×2 en tablet */
+  .benefits-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .footer__container { justify-content: center; text-align: center; }
+  .footer__contact-item { justify-content: center; }
+  .footer__bottom { justify-content: center; }
+}
+
+/* ============================================================
+   RESPONSIVE — MÓVIL
+   ============================================================ */
+@media (max-width: 640px) {
+  /* Header */
+  .header__container { align-items: center; }
+  .header__burger { display: flex; }
+  .header__nav {
+    display: none;
+    position: absolute;
+    top: 90px;
+    left: 0;
+    right: 0;
+    background: var(--blanco);
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    padding: 16px 24px;
+    z-index: 99;
+  }
+  .header__nav--open { display: block; }
+  .header__nav-list { flex-direction: column; gap: 16px; }
+  .header__nav-link--active::after { display: none; }
+
+  /* Hero */
+  .hero { height: auto; }
+  .hero__content { padding-top: 32px; padding-bottom: 32px; }
+  .hero__title { font-size: 28px; }
+  .hero__subtitle-bold,
+  .hero__subtitle { font-size: 16px; }
+  .hero__buttons { flex-direction: column; align-items: flex-start; }
+  .btn { font-size: 16px; padding: 10px 20px; }
+
+  /* Titles */
+  .section-title { font-size: 22px; }
+  .section-subtitle { font-size: 15px; }
+
+  /* Benefits — mantiene la cuadrícula 2×2 en móvil */
+  .benefits-card { gap: 12px; }
+
+  /* Products */
+  .products__grid { flex-direction: column; align-items: center; }
+  .product-card { width: 100%; max-width: 340px; }
+
+  /* CTA */
+  .cta-banner__text { font-size: 20px; }
+
+  /* Footer */
+  .footer__nav { justify-content: center; }
+}

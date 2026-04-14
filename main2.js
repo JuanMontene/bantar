@@ -1,447 +1,67 @@
-function myFunction() {
-  document.getElementById('myDropdown').classList.toggle('show');
+const WHATSAPP_NUMBER = '573105935682';
 
-  var plusIcon = document.querySelector('.plus-icon');
-  var minusIcon = document.querySelector('.minus-icon');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
+/* -----------------------------------------------------------------------
+   toggleAccordion(n)
+   -----------------------------------------------------------------------
+   Función única para abrir/cerrar los acordeones de preguntas frecuentes.
+
+   Cómo funciona:
+   - Recibe un número (n). 0 corresponde al primer acordeón (sin sufijo),
+     1 al segundo, 2 al tercero, etc.
+   - Busca el elemento con id="myDropdown{sufijo}" y le hace toggle de la
+     clase "show" para mostrarlo u ocultarlo.
+   - Busca los iconos .plus-icon{sufijo} y .minus-icon{sufijo} dentro del
+     botón y les hace toggle de "hidden" / "show" para cambiar el ícono
+     de + a − y viceversa.
+
+   En el HTML, cada botón llama a esta función así:
+     onclick="toggleAccordion(0)"   ← primer acordeón
+     onclick="toggleAccordion(1)"   ← segundo acordeón
+     ... etc.
+----------------------------------------------------------------------- */
+function toggleAccordion(n) {
+  const suffix = n === 0 ? '' : n;
+
+  const dropdown = document.getElementById('myDropdown' + suffix);
+  if (!dropdown) return;
+  dropdown.classList.toggle('show');
+
+  const plusIcon = document.querySelector('.plus-icon' + suffix);
+  const minusIcon = document.querySelector('.minus-icon' + suffix);
+  if (plusIcon) plusIcon.classList.toggle('hidden');
+  if (minusIcon) minusIcon.classList.toggle('show');
 }
 
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info')) {
-    var dropdowns = document.getElementsByClassName('button-content');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-
-        var plusIcon = document.querySelector('.plus-icon');
-        var minusIcon = document.querySelector('.minus-icon');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
+/* Cierra todos los acordeones abiertos al hacer click fuera de ellos */
+document.addEventListener('click', function (event) {
+  if (!event.target.closest('[class^="drop-info"]')) {
+    document.querySelectorAll('[class^="button-content"]').forEach(function (el) {
+      if (el.classList.contains('show')) {
+        el.classList.remove('show');
+        const suffix = el.className.replace('button-content', '').trim().split(' ')[0];
+        const plusIcon = document.querySelector('.plus-icon' + suffix);
+        const minusIcon = document.querySelector('.minus-icon' + suffix);
+        if (plusIcon) plusIcon.classList.remove('hidden');
+        if (minusIcon) minusIcon.classList.remove('show');
       }
-    }
+    });
   }
-};
+});
 
-/* CODE FOR SECOND BOX SERVICES INFORMATION */
-function myFunction1() {
-  document.getElementById('myDropdown1').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon1');
-  var minusIcon = document.querySelector('.minus-icon1');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
+/* -----------------------------------------------------------------------
+   Formulario de contacto → WhatsApp
+   Toma nombre, correo y mensaje del formulario y abre WhatsApp Web con
+   un mensaje prellenado.
+----------------------------------------------------------------------- */
+const eventoEnviar = document.getElementById('send');
+if (eventoEnviar) {
+  eventoEnviar.addEventListener('click', function () {
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=Hola!%20Mi%20Nombre%20es%20${encodeURIComponent(name)}%20y%20mi%20correo%20es%20${encodeURIComponent(email)},%20Asunto:%20${encodeURIComponent(message)}`,
+      '_blank',
+    );
+  });
 }
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info1')) {
-    var dropdowns = document.getElementsByClassName('button-content1');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-
-        var plusIcon = document.querySelector('.plus-icon1');
-        var minusIcon = document.querySelector('.minus-icon1');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/*CUANTO TIEMPO SE DEMORA*/
-function myFunction2() {
-  document.getElementById('myDropdown2').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon2');
-  var minusIcon = document.querySelector('.minus-icon2');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info2')) {
-    var dropdowns = document.getElementsByClassName('button-content2');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon2');
-        var minusIcon = document.querySelector('.minus-icon2');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* FLASH CLEANING - A QUIEN VA DIRIGIDA ESTA LIMPIEZA */
-function myFunction3() {
-  document.getElementById('myDropdown3').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon3');
-  var minusIcon = document.querySelector('.minus-icon3');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info3')) {
-    var dropdowns = document.getElementsByClassName('button-content3');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon3');
-        var minusIcon = document.querySelector('.minus-icon3');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* FLASH CLEANING - CADA CUANTO SE DEBE HACER ESTA LIMPIEZA  */
-function myFunction4() {
-  document.getElementById('myDropdown4').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon4');
-  var minusIcon = document.querySelector('.minus-icon4');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info4')) {
-    var dropdowns = document.getElementsByClassName('button-content4');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon4');
-        var minusIcon = document.querySelector('.minus-icon4');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* FLASH CLEANING - CUANTO SE DEMORA ESTA LIMPIEZA */
-function myFunction5() {
-  document.getElementById('myDropdown5').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon5');
-  var minusIcon = document.querySelector('.minus-icon5');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info5')) {
-    var dropdowns = document.getElementsByClassName('button-content5');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon5');
-        var minusIcon = document.querySelector('.minus-icon5');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* HIDRATACIÓN FACIAL - QUE TIPO DE PIELES PUEDEN HACERSE LA DIRATACIÓN */
-function myFunction6() {
-  document.getElementById('myDropdown6').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon6');
-  var minusIcon = document.querySelector('.minus-icon6');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info6')) {
-    var dropdowns = document.getElementsByClassName('button-content6');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon6');
-        var minusIcon = document.querySelector('.minus-icon6');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* HIDRATACIÓN FACIAL - CUANTO TIEMPO DURA EL EFECTO DE ESTE TRATAMIENTO */
-function myFunction7() {
-  document.getElementById('myDropdown7').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon7');
-  var minusIcon = document.querySelector('.minus-icon7');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info7')) {
-    var dropdowns = document.getElementsByClassName('button-content7');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon7');
-        var minusIcon = document.querySelector('.minus-icon7');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* HIDRATACIÓN FACIAL - CUANTO TIEMPO DURA EL EFECTO DE ESTE TRATAMIENTO */
-function myFunction8() {
-  document.getElementById('myDropdown8').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon8');
-  var minusIcon = document.querySelector('.minus-icon8');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info8')) {
-    var dropdowns = document.getElementsByClassName('button-content8');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon8');
-        var minusIcon = document.querySelector('.minus-icon8');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* MICRODERMOABRASION - PARA QUIEN VA DIRIGIDO ESTE PROTOCOLO */
-function myFunction9() {
-  document.getElementById('myDropdown9').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon9');
-  var minusIcon = document.querySelector('.minus-icon9');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info9')) {
-    var dropdowns = document.getElementsByClassName('button-content9');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon9');
-        var minusIcon = document.querySelector('.minus-icon9');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* MICRODERMOABRASION - QUE RESULTADOS SE OBTIENEN DE ESTE PROCEDIMIENTO */
-function myFunction10() {
-  document.getElementById('myDropdown10').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon10');
-  var minusIcon = document.querySelector('.minus-icon10');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info10')) {
-    var dropdowns = document.getElementsByClassName('button-content10');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon10');
-        var minusIcon = document.querySelector('.minus-icon10');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* MICRODERMOABRASION - ESTE PROCEDIMIENTO GENERA DOLOR O ENROJECIMIENTO */
-function myFunction11() {
-  document.getElementById('myDropdown11').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon11');
-  var minusIcon = document.querySelector('.minus-icon11');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info11')) {
-    var dropdowns = document.getElementsByClassName('button-content11');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon11');
-        var minusIcon = document.querySelector('.minus-icon11');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* MICRODERMOABRASION - QUE RESULTADOS SE OBTIENEN DE ESTE PROCEDIMIENTO */
-function myFunction12() {
-  document.getElementById('myDropdown12').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon12');
-  var minusIcon = document.querySelector('.minus-icon12');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info12')) {
-    var dropdowns = document.getElementsByClassName('button-content12');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon12');
-        var minusIcon = document.querySelector('.minus-icon12');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* MICRODERMOABRASION - QUE RESULTADOS SE OBTIENEN DE ESTE PROCEDIMIENTO */
-function myFunction13() {
-  document.getElementById('myDropdown13').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon13');
-  var minusIcon = document.querySelector('.minus-icon13');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info13')) {
-    var dropdowns = document.getElementsByClassName('button-content13');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon13');
-        var minusIcon = document.querySelector('.minus-icon13');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* MICRODERMOABRASION - CADA CUANTO DEBO REALIZAR ESTE PROCEDIMIENTO */
-function myFunction14() {
-  document.getElementById('myDropdown14').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon14');
-  var minusIcon = document.querySelector('.minus-icon14');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info14')) {
-    var dropdowns = document.getElementsByClassName('button-content14');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon14');
-        var minusIcon = document.querySelector('.minus-icon14');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* MICRODERMOABRASION - CUANTO TIEMPO DURA EL PROTOCOLO */
-function myFunction15() {
-  document.getElementById('myDropdown15').classList.toggle('show');
-
-  var plusIcon = document.querySelector('.plus-icon15');
-  var minusIcon = document.querySelector('.minus-icon15');
-  plusIcon.classList.toggle('hidden');
-  minusIcon.classList.toggle('show');
-}
-
-window.onclick = function (event) {
-  if (!event.target.matches('.drop-info15')) {
-    var dropdowns = document.getElementsByClassName('button-content15');
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-        var plusIcon = document.querySelector('.plus-icon15');
-        var minusIcon = document.querySelector('.minus-icon15');
-        plusIcon.classList.toggle('hidden');
-        minusIcon.classList.toggle('show');
-      }
-    }
-  }
-};
-
-/* EVENT API WA */
-const evento = document.getElementById('send');
-const enviarFormulario = () => {
-  let name = document.getElementById('name').value;
-  let email = document.getElementById('email').value;
-  let message = document.getElementById('message').value;
-  let number = 573105935682;
-
-  var win = window.open(
-    `https://wa.me/${number}?text=Hola!%20Mi%20Nombre%20es%20${name}%20y%20mi%20correo%20es${email}, Asunto:%20${message}`,
-    '_blank',
-  );
-};
-evento.addEventListener('click', enviarFormulario);

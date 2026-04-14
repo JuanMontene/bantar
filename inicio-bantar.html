@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="./img/logo-bantars-inicio.png" />
+    <link rel="stylesheet" href="./css/styles-bantars-inicio.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Bantar Soluciones</title>
+  </head>
+  <body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="header__container">
+        <a href="./inicio-bantar.html" class="header__logo">
+          <img src="./img/logo-bantars-inicio.svg" alt="Bantar Soluciones" class="header__logo-img" />
+        </a>
+
+        <button class="header__burger" id="burger-btn" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="header__nav" id="main-nav">
+          <ul class="header__nav-list">
+            <li><a href="./inicio-bantar.html" class="header__nav-link header__nav-link--active">Inicio</a></li>
+            <li><a href="./productos.html"      class="header__nav-link">Productos</a></li>
+            <li><a href="./nosotros.html"        class="header__nav-link">Nosotros</a></li>
+            <li><a href="./contacto.html"        class="header__nav-link">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== MENÚ MÓVIL OVERLAY ===== -->
+    <div class="mobile-menu" id="mobile-menu">
+      <button class="mobile-menu__close" id="mobile-menu-close" aria-label="Cerrar menú">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="mobile-menu__logo">
+        <a href="./inicio-bantar.html">
+          <img src="./img/logo-bantars-inicio.svg" alt="Bantar Soluciones" class="mobile-menu__logo-img" />
+        </a>
+      </div>
+
+      <nav class="mobile-menu__nav">
+        <ul class="mobile-menu__list">
+          <li><a href="./inicio-bantar.html" class="mobile-menu__link mobile-menu__link--active">Inicio</a></li>
+          <li><a href="./productos.html"      class="mobile-menu__link">Productos</a></li>
+          <li><a href="./nosotros.html"        class="mobile-menu__link">Nosotros</a></li>
+          <li><a href="./contacto.html"        class="mobile-menu__link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-menu__contact">
+        <span class="mobile-menu__contact-link">Calle 93b # 17 - 12<br/>Bogotá, Colombia</span>
+        <a href="mailto:info@bantarsoluciones.com" class="mobile-menu__contact-link">info@bantarsoluciones.com</a>
+        <a href="tel:+573108781964"                class="mobile-menu__contact-link">+57 310 8781964</a>
+      </div>
+    </div>
+
+    <main>
+
+      <!-- ===== HERO BANNER ===== -->
+      <section class="hero">
+        <div class="hero__bg">
+          <img src="./img/banner-hero.jpg" alt="Cerradura hotelera con tarjeta PVC" class="hero__img" />
+        </div>
+        <div class="hero__content">
+          <h1 class="hero__title">
+            Soluciones para la apertura<br />de las cerraduras hoteleras
+          </h1>
+          <p class="hero__subtitle-bold">Tarjetas de PVC y de madera.</p>
+          <p class="hero__subtitle">para una gestión segura y eficiente.</p>
+          <div class="hero__buttons">
+            <a href="./productos.html" class="btn btn--orange">
+              <img src="./img/cards_icon.svg" alt="" class="btn__icon" width="20" height="20" />
+              Ver productos
+            </a>
+            <a href="./contacto.html" class="btn btn--outline">Cotizar</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECCIÓN: SEGURIDAD, CONTROL Y FACILIDAD ===== -->
+      <section class="section-intro">
+        <div class="container">
+          <h2 class="section-title">Seguridad, control y facilidad para tus huéspedes.</h2>
+          <div class="section-title__deco">
+            <div class="deco-line deco-line--long"></div>
+            <div class="deco-line deco-line--short"></div>
+          </div>
+          <p class="section-subtitle">
+            Soluciones de acceso que garantizan tranquilidad y comodidad en cada estancia.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== TARJETAS DE PRODUCTO ===== -->
+      <section class="products">
+        <div class="container products__grid">
+
+          <div class="product-card">
+            <div class="product-card__img-wrap">
+              <img src="./img/card-proximidad.jpg" alt="Tarjeta de proximidad RFID" class="product-card__img" />
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Tarjetas de Proximidad</h3>
+              <p class="product-card__desc">Tecnologia sin contacto para<br />un acceso practico y seguro.</p>
+              <a href="./productos.html" class="btn btn--blue btn--sm">Ver modelos</a>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img-wrap">
+              <img src="./img/card-banda.jpg" alt="Tarjeta de banda magnética" class="product-card__img" />
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Tarjetas de Banda Magnética</h3>
+              <p class="product-card__desc">Tarjetas de banda magnética<br />de alta calidad.</p>
+              <a href="./productos.html" class="btn btn--blue btn--sm">Ver modelos</a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== ¿POR QUÉ ELEGIR BANTAR? ===== -->
+      <section class="section-why">
+
+        <!-- Título con líneas laterales -->
+        <div class="section-why__header">
+          <div class="section-why__line"></div>
+          <h2 class="section-why__title">¿Por qué elegir Bantar?</h2>
+          <div class="section-why__line"></div>
+        </div>
+
+        <div class="benefits-band">
+          <div class="container">
+            <div class="benefits-card">
+              <div class="benefit">
+                <img src="./img/icon-asesoria.svg"       alt="Asesoría experta"    class="benefit__icon" />
+                <span class="benefit__label">Asesoria Experta</span>
+              </div>
+              <div class="benefit__divider"></div>
+              <div class="benefit">
+                <img src="./img/icon-entrega.svg"        alt="Entrega rápida"      class="benefit__icon" />
+                <span class="benefit__label">Entrega Rápida</span>
+              </div>
+              <div class="benefit__divider"></div>
+              <div class="benefit">
+                <img src="./img/icon-compatibilidad.svg" alt="Compatibilidad"      class="benefit__icon" />
+                <span class="benefit__label">Compatibilidad</span>
+              </div>
+              <div class="benefit__divider"></div>
+              <div class="benefit">
+                <img src="./img/icon-calidad.svg"        alt="Calidad garantizada" class="benefit__icon" />
+                <span class="benefit__label">Calidad Garantizada</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== NUESTROS CLIENTES ===== -->
+      <section class="clients">
+        <div class="clients__header">
+          <div class="section-why__line"></div>
+          <h2 class="section-why__title">Nuestros Clientes</h2>
+          <div class="section-why__line"></div>
+        </div>
+        <div class="container">
+          <ul class="clients__logos">
+            <li><img src="./img/clientes/logo-sheraton.svg"    alt="Sheraton"    class="clients__logo" /></li>
+            <li><img src="./img/clientes/logo-nh.svg"          alt="NH Hotels"   class="clients__logo" /></li>
+            <li><img src="./img/clientes/logo-holiday-inn.svg" alt="Holiday Inn" class="clients__logo" /></li>
+            <li><img src="./img/clientes/logo-marriott.svg"    alt="Marriott"    class="clients__logo" /></li>
+            <li><img src="./img/clientes/logo-hilton.svg"      alt="Hilton"      class="clients__logo" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== CTA BANNER FINAL ===== -->
+      <section class="cta-banner">
+        <img src="./img/banner-cta.jpg" alt="" class="cta-banner__bg" />
+        <div class="cta-banner__content">
+          <p class="cta-banner__text">¿Listo para mejorar el control de acceso en tu hotel?</p>
+          <div class="section-title__deco">
+            <div class="deco-line deco-line--long"></div>
+            <div class="deco-line deco-line--short"></div>
+          </div>
+          <a href="./contacto.html" class="btn btn--orange">Cotizar ahora</a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer__top-line"></div>
+      <div class="footer__container">
+
+        <div class="footer__logo">
+          <a href="./inicio-bantar.html">
+            <img src="./img/logo-bantars-inicio.svg" alt="Bantar Soluciones" class="footer__logo-img" />
+          </a>
+        </div>
+
+        <div class="footer__contact">
+          <div class="footer__contact-item">
+            <svg class="footer__contact-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#555" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            <a href="mailto:info@bantarsoluciones.com" class="footer__contact-link">info@bantarsoluciones.com</a>
+          </div>
+          <div class="footer__contact-item">
+            <svg class="footer__contact-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#555" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C9.61 21 3 14.39 3 6a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+            </svg>
+            <a href="tel:+573108781964" class="footer__contact-link">+57 310 8781964</a>
+          </div>
+          <div class="footer__contact-item">
+            <svg class="footer__contact-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#555" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+            </svg>
+            <span class="footer__contact-text">Calle 93b # 17 - 12</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <nav class="footer__nav">
+          <a href="./inicio-bantar.html" class="footer__nav-link">Inicio</a>
+          <a href="./productos.html"      class="footer__nav-link">Productos</a>
+          <a href="./nosotros.html"        class="footer__nav-link">Nosotros</a>
+          <a href="./contacto.html"        class="footer__nav-link">Contacto</a>
+        </nav>
+        <p class="footer__copy">&copy; 2026 Bantar Soluciones. Todos los derechos reservados</p>
+      </div>
+    </footer>
+
+    <!-- WhatsApp flotante -->
+    <a href="https://wa.me/573105935682" class="whatsapp-btn" target="_blank" rel="noreferrer noopener" aria-label="Contactar por WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="28" height="28">
+        <path fill="white" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+
+    <script>
+      const burgerBtn      = document.getElementById('burger-btn');
+      const mobileMenu     = document.getElementById('mobile-menu');
+      const mobileMenuClose = document.getElementById('mobile-menu-close');
+
+      burgerBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('mobile-menu--open');
+        burgerBtn.classList.add('header__burger--active');
+        document.body.style.overflow = 'hidden';
+      });
+
+      function closeMenu() {
+        mobileMenu.classList.remove('mobile-menu--open');
+        burgerBtn.classList.remove('header__burger--active');
+        document.body.style.overflow = '';
+      }
+
+      mobileMenuClose.addEventListener('click', closeMenu);
+      mobileMenu.addEventListener('click', (e) => {
+        if (e.target === mobileMenu) closeMenu();
+      });
+    </script>
+
+  </body>
+</html>
