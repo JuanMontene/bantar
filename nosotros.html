@@ -4,101 +4,343 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bantar Soluciones &bull; Nosotros</title>
+    <link rel="shortcut icon" href="./img/logos/logo-bantars-inicio.png" />
     <link rel="stylesheet" href="./css/styles-bantars-nosotros.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Raleway&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,700&display=swap"
       rel="stylesheet"
     />
-    <script
-      src="https://kit.fontawesome.com/f87ececba4.js"
-      crossorigin="anonymous"
-    ></script>
+    <title>Bantar Soluciones &bull; Nosotros</title>
   </head>
   <body>
-    <header class="header">
-      <nav class="nav" id="nav_side">
-        <a href="inicio-bantar.html" class="enlace_logo">
-          <img
-            class="logo"
-            src="img/logos/Logo Bantar PNG 1.png"
-            alt="logo de la empresa, bantar soluciones"
-          />
+
+    <!-- ===== BARRA PORTAL ===== -->
+    <div class="portal-bar">
+      <div class="portal-bar__container">
+        <a href="./index.html" class="portal-bar__back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Volver al portal
         </a>
-        <button class="nav-toggle">
-          <img class="bars" src="./img/logos/bars.png" alt="" id="btn_open" />
+        <div class="portal-bar__brands">
+          <a href="./inicio-bantar.html" class="portal-bar__brand portal-bar__brand--active">Bantar Soluciones</a>
+          <span class="portal-bar__sep">|</span>
+          <a href="./inicio-belleza.html" class="portal-bar__brand">Bantar Belleza</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="header__container">
+        <a href="./inicio-bantar.html" class="header__logo">
+          <img src="./img/logos/logo-bantars-inicio.svg" alt="Bantar Soluciones" class="header__logo-img" />
+        </a>
+
+        <button class="header__burger" id="burger-btn" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
-        <ul class="nav_menu" id="menu_side">
-          <li class="nav_menu_item">
-            <a href="inicio-bantar.html" class="nav_menu_link nav-link"
-              >Inicio</a
-            >
-          </li>
-          <li class="nav_menu_item">
-            <a href="./productos.html" class="nav_menu_link nav-link"
-              >Productos</a
-            >
-          </li>
-          <li class="nav_menu_item">
-            <a
-              href="./nosotros.html"
-              class="nav_menu_link nav-link color-mantenido"
-              >Nosotros</a
-            >
-          </li>
-          <li class="nav_menu_item">
-            <a href="./clientes.html" class="nav_menu_link nav-link"
-              >Clientes</a
-            >
-          </li>
-          <li class="nav_menu_item">
-            <a href="./contacto.html" class="nav_menu_link nav-link"
-              >Contacto</a
-            >
-          </li>
+
+        <nav class="header__nav" id="main-nav">
+          <ul class="header__nav-list">
+            <li><a href="./inicio-bantar.html" class="header__nav-link">Inicio</a></li>
+            <li><a href="./productos.html"      class="header__nav-link">Productos</a></li>
+            <li><a href="./nosotros.html"        class="header__nav-link header__nav-link--active">Nosotros</a></li>
+            <li><a href="./contacto.html"        class="header__nav-link">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== MENÚ MÓVIL OVERLAY ===== -->
+    <div class="mobile-menu" id="mobile-menu">
+      <button class="mobile-menu__close" id="mobile-menu-close" aria-label="Cerrar menú">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="mobile-menu__logo">
+        <a href="./inicio-bantar.html">
+          <img src="./img/logos/logo-bantars-inicio.svg" alt="Bantar Soluciones" class="mobile-menu__logo-img" />
+        </a>
+      </div>
+
+      <nav class="mobile-menu__nav">
+        <ul class="mobile-menu__list">
+          <li><a href="./inicio-bantar.html" class="mobile-menu__link">Inicio</a></li>
+          <li><a href="./productos.html"      class="mobile-menu__link">Productos</a></li>
+          <li><a href="./nosotros.html"        class="mobile-menu__link mobile-menu__link--active">Nosotros</a></li>
+          <li><a href="./contacto.html"        class="mobile-menu__link">Contacto</a></li>
         </ul>
       </nav>
-    </header>
-    <main>
-      <img src="img/soluciones/nosotros/banner-nosotros.jpg" alt="" class="banner" />
-      <section class="quienes-somos">
-        <h1>¿Quienes Somos?</h1>
-        <img
-          src="./img/soluciones/nosotros/logo-bantar-nosotros.jpg"
-          alt=""
-          class="quienes-somos-img"
-        />
-        <p class="parrafo-banner">
-          Empresa creada pensando en las necesidades de soluciones en sistemas
-          de cerraduras electrónicas y sus componentes para el mercado hotelero.
-          Nos especializamos en la comercialización y soporte de sistemas de
-          cerraduras electrónicas y tarjetas de PVC con banda magnética, chip o
-          proximidad para ser usadas por los huéspedes de su hotel.
-        </p>
-      </section>
-    </main>
-    <footer class="footerr">
-      <img
-        src="./img/logos/Logo Bantar PNG 1.png"
-        alt="logo_para_footer"
-        class="img--footer"
-      />
-      <div class="waves">
-        <div class="wave" id="wave1"></div>
-        <div class="wave" id="wave2"></div>
-        <div class="wave" id="wave3"></div>
-        <div class="wave" id="wave4"></div>
+
+      <div class="mobile-menu__contact">
+        <span class="mobile-menu__contact-link">Calle 93b # 17 - 12<br/>Bogotá, Colombia</span>
+        <a href="mailto:info@bantarsoluciones.com" class="mobile-menu__contact-link">info@bantarsoluciones.com</a>
+        <a href="tel:+573108781964"                class="mobile-menu__contact-link">+57 310 8781964</a>
       </div>
-      <ul class="menu">
-        <li><a href="inicio-bantar.html">Inicio</a></li>
-        <li><a href="./productos.html">Productos</a></li>
-        <li><a href="./nosotros.html">Nosotros</a></li>
-        <li><a href="./clientes.html">Clientes</a></li>
-        <li><a href="./contacto.html">Contacto</a></li>
-      </ul>
-      <p>&copy; 2022, bantarsoluciones.com.</p>
+    </div>
+
+    <main>
+
+      <!-- ===== INTRO / SOBRE NOSOTROS ===== -->
+      <section class="nosotros-intro">
+
+        <!-- Mapa del mundo de fondo (opacidad baja) -->
+        <div class="nosotros-intro__bg" aria-hidden="true">
+          <img src="./img/soluciones/nosotros/world-map-bg.png" alt="" />
+        </div>
+
+        <div class="container nosotros-intro__grid">
+
+          <!-- Columna izquierda: texto -->
+          <div class="nosotros-intro__text">
+            <h1 class="nosotros-intro__title">Sobre Nosotros</h1>
+            <p class="nosotros-intro__desc">
+              Somos BANTAR SOLUCIONES S.A.S., una empresa con más de 15 años de experiencia en la
+              comercialización de consumibles para cerraduras electrónicas a nivel nacional.
+            </p>
+            <p class="nosotros-intro__desc">
+              Nos especializamos en brindar soluciones eficientes y de alta calidad para el sector
+              hotelero, convirtiéndonos en aliados estratégicos de nuestros clientes.
+            </p>
+            <div class="section-title__deco nosotros-intro__deco">
+              <div class="deco-line deco-line--long"></div>
+              <div class="deco-line deco-line--short"></div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: collage de imágenes -->
+          <div class="nosotros-intro__collage" aria-hidden="true">
+            <img src="./img/soluciones/nosotros/collage-3.png" alt="" class="collage-img collage-img--back" />
+            <img src="./img/soluciones/nosotros/collage-2.png" alt="" class="collage-img collage-img--mid"  />
+            <img src="./img/soluciones/nosotros/collage-1.png" alt="" class="collage-img collage-img--front"/>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== SEPARADOR ===== -->
+      <div class="section-deco">
+        <div class="section-title__deco">
+          <div class="deco-line deco-line--long"></div>
+          <div class="deco-line deco-line--short"></div>
+        </div>
+      </div>
+
+      <!-- ===== MISIÓN & VISIÓN ===== -->
+      <section class="mision-vision">
+        <div class="container">
+          <div class="mv-grid">
+
+            <div class="mv-card">
+              <div class="mv-card__header">
+                <img src="./img/soluciones/nosotros/icon-mision.svg" alt="Icono Misión" class="mv-card__icon" />
+                <h2 class="mv-card__title">Misión</h2>
+              </div>
+              <p class="mv-card__desc">
+                Brindar soluciones de acceso hotelero confiables, personalizadas y compatibles
+                con los estándares del sector.
+              </p>
+            </div>
+
+            <div class="mv-card">
+              <div class="mv-card__header">
+                <img src="./img/soluciones/nosotros/icon-vision.svg" alt="Icono Visión" class="mv-card__icon" />
+                <h2 class="mv-card__title">Visión</h2>
+              </div>
+              <p class="mv-card__desc">
+                Ser aliados estratégicos de hoteles que buscan elevar su experiencia de marca
+                a través de cada detalle.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ¿POR QUÉ ELEGIR BANTAR? ===== -->
+      <section class="por-que">
+        <div class="container">
+          <div class="por-que__header">
+            <div class="por-que__line"></div>
+            <h2 class="por-que__title">¿Por qué elegir Bantar?</h2>
+            <div class="por-que__line"></div>
+          </div>
+        </div>
+
+        <div class="value-cards">
+
+            <!-- 01 Experiencia -->
+            <div class="value-card">
+              <span class="value-card__num" aria-hidden="true">01</span>
+              <svg class="value-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 6h18v13c0 5.5-4 10-9 10s-9-4.5-9-10V6z"/>
+                <path d="M15 10H9a3 3 0 000 6h6"/>
+                <path d="M33 10h6a3 3 0 010 6h-6"/>
+                <line x1="24" y1="29" x2="24" y2="36"/>
+                <line x1="18" y1="36" x2="30" y2="36"/>
+                <line x1="20" y1="42" x2="28" y2="42"/>
+                <line x1="24" y1="36" x2="24" y2="42"/>
+              </svg>
+              <h3 class="value-card__title">Experiencia comprobada en el sector hotelero</h3>
+            </div>
+
+            <!-- 02 Calidad -->
+            <div class="value-card">
+              <span class="value-card__num" aria-hidden="true">02</span>
+              <svg class="value-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 4L7 11v11c0 10.5 7.3 20 17 22.5C33.7 42 41 32.5 41 22V11L24 4z"/>
+                <polyline points="16,24 22,30 32,18"/>
+              </svg>
+              <h3 class="value-card__title">Calidad garantizada</h3>
+            </div>
+
+            <!-- 03 Asesoría -->
+            <div class="value-card">
+              <span class="value-card__num" aria-hidden="true">03</span>
+              <svg class="value-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="20" cy="14" r="7"/>
+                <path d="M6 42c0-7.7 6.3-14 14-14"/>
+                <rect x="28" y="20" width="16" height="13" rx="3"/>
+                <line x1="32" y1="25" x2="40" y2="25"/>
+                <line x1="32" y1="29" x2="37" y2="29"/>
+                <path d="M32 33l-3 5"/>
+              </svg>
+              <h3 class="value-card__title">Asesoría Personalizada</h3>
+            </div>
+
+            <!-- 04 Precios -->
+            <div class="value-card">
+              <span class="value-card__num" aria-hidden="true">04</span>
+              <svg class="value-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 22V12a2 2 0 012-2h10l20 20a2 2 0 010 2.8l-10 10a2 2 0 01-2.8 0L6 22z"/>
+                <circle cx="14" cy="16" r="2.5" fill="currentColor" stroke="none"/>
+                <line x1="28" y1="16" x2="42" y2="16"/>
+                <line x1="28" y1="22" x2="42" y2="22"/>
+                <line x1="28" y1="28" x2="38" y2="28"/>
+              </svg>
+              <h3 class="value-card__title">Precios competitivos</h3>
+            </div>
+
+            <!-- 05 Entregas -->
+            <div class="value-card">
+              <span class="value-card__num" aria-hidden="true">05</span>
+              <svg class="value-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="14" width="28" height="20" rx="2"/>
+                <path d="M30 20h8l6 7v9H30V20z"/>
+                <circle cx="11" cy="38" r="4"/>
+                <circle cx="37" cy="38" r="4"/>
+                <line x1="15" y1="38" x2="33" y2="38"/>
+                <line x1="8" y1="20" x2="22" y2="20"/>
+                <line x1="8" y1="25" x2="22" y2="25"/>
+              </svg>
+              <h3 class="value-card__title">Entregas a nivel nacional</h3>
+            </div>
+
+        </div>
+      </section>
+
+      <!-- ===== CTA BANNER ===== -->
+      <section class="cta-nosotros">
+        <div class="cta-nosotros__bg" aria-hidden="true">
+          <img src="./img/soluciones/nosotros/cta-bg.jpg" alt="" class="cta-nosotros__img" />
+          <div class="cta-nosotros__overlay"></div>
+        </div>
+        <div class="cta-nosotros__content">
+          <p class="cta-nosotros__text">
+            ¿Listo para mejorar la apertura de las habitaciones en tu hotel?
+          </p>
+          <div class="section-title__deco">
+            <div class="deco-line deco-line--long"></div>
+            <div class="deco-line deco-line--short"></div>
+          </div>
+          <a href="./contacto.html" class="btn btn--orange">Cotizar ahora &rsaquo;</a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer__top-line"></div>
+      <div class="footer__container">
+
+        <div class="footer__logo">
+          <a href="./inicio-bantar.html">
+            <img src="./img/logos/logo-bantars-inicio.svg" alt="Bantar Soluciones" class="footer__logo-img" />
+          </a>
+        </div>
+
+        <div class="footer__contact">
+          <div class="footer__contact-item">
+            <svg class="footer__contact-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#555" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            <a href="mailto:info@bantarsoluciones.com" class="footer__contact-link">info@bantarsoluciones.com</a>
+          </div>
+          <div class="footer__contact-item">
+            <svg class="footer__contact-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#555" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C9.61 21 3 14.39 3 6a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+            </svg>
+            <a href="tel:+573108781964" class="footer__contact-link">+57 310 8781964</a>
+          </div>
+          <div class="footer__contact-item">
+            <svg class="footer__contact-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#555" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+            </svg>
+            <span class="footer__contact-text">Calle 93b # 17 - 12</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <nav class="footer__nav">
+          <a href="./inicio-bantar.html" class="footer__nav-link">Inicio</a>
+          <a href="./productos.html"      class="footer__nav-link">Productos</a>
+          <a href="./nosotros.html"        class="footer__nav-link">Nosotros</a>
+          <a href="./contacto.html"        class="footer__nav-link">Contacto</a>
+        </nav>
+        <p class="footer__copy">&copy; 2026 Bantar Soluciones. Todos los derechos reservados</p>
+      </div>
     </footer>
+
+    <!-- WhatsApp flotante -->
+    <a href="https://wa.me/573108781964?text=Hola%20Bantar%20Soluciones%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20y%20cotizaci%C3%B3n%20sobre%20sus%20tarjetas%20hoteleras." class="whatsapp-btn" target="_blank" rel="noreferrer noopener" aria-label="Contactar por WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="28" height="28">
+        <path fill="white" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+
+    <script>
+      // ── Mobile nav ──────────────────────────────────────────────
+      const burgerBtn       = document.getElementById('burger-btn');
+      const mobileMenu      = document.getElementById('mobile-menu');
+      const mobileMenuClose = document.getElementById('mobile-menu-close');
+
+      burgerBtn.addEventListener('click', () => {
+        burgerBtn.classList.toggle('header__burger--active');
+        mobileMenu.classList.toggle('mobile-menu--open');
+        document.body.classList.toggle('no-scroll');
+      });
+      mobileMenuClose.addEventListener('click', () => {
+        burgerBtn.classList.remove('header__burger--active');
+        mobileMenu.classList.remove('mobile-menu--open');
+        document.body.classList.remove('no-scroll');
+      });
+      mobileMenu.addEventListener('click', (e) => {
+        if (e.target === mobileMenu) {
+          burgerBtn.classList.remove('header__burger--active');
+          mobileMenu.classList.remove('mobile-menu--open');
+          document.body.classList.remove('no-scroll');
+        }
+      });
+    </script>
+
   </body>
 </html>

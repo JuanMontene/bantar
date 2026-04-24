@@ -4,101 +4,438 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bantar Soluciones &bull; Contacto</title>
+    <link rel="shortcut icon" href="./img/logos/logo-bantars-inicio.png" />
     <link rel="stylesheet" href="./css/styles-bantars-contacto.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Raleway&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,700&display=swap"
       rel="stylesheet"
     />
-    <script
-      src="https://kit.fontawesome.com/f87ececba4.js"
-      crossorigin="anonymous"
-    ></script>
+    <title>Bantar Soluciones &bull; Contacto</title>
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   </head>
   <body>
-    <header class="header">
-      <nav class="nav" id="nav_side">
-        <a href="inicio-bantar.html" class="enlace_logo">
-          <img
-            class="logo"
-            src="img/logos/Logo Bantar PNG 1.png"
-            alt="logo de la empresa, bantar soluciones"
-          />
+
+    <!-- ===== BARRA PORTAL ===== -->
+    <div class="portal-bar">
+      <div class="portal-bar__container">
+        <a href="./index.html" class="portal-bar__back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Volver al portal
         </a>
-        <button class="nav-toggle">
-          <img class="bars" src="./img/logos/bars.png" alt="" id="btn_open" />
-        </button>
-        <ul class="nav_menu" id="menu_side">
-          <li class="nav_menu_item">
-            <a href="inicio-bantar.html" class="nav_menu_link nav-link"
-              >Inicio</a
-            >
-          </li>
-          <li class="nav_menu_item">
-            <a href="./productos.html" class="nav_menu_link nav-link"
-              >Productos</a
-            >
-          </li>
-          <li class="nav_menu_item">
-            <a href="./nosotros.html" class="nav_menu_link nav-link"
-              >Nosotros</a
-            >
-          </li>
-          <li class="nav_menu_item">
-            <a href="./clientes.html" class="nav_menu_link nav-link"
-              >Clientes</a
-            >
-          </li>
-          <li class="nav_menu_item">
-            <a
-              href="./contacto.html"
-              class="nav_menu_link nav-link color-mantenido"
-              >Contacto</a
-            >
-          </li>
-        </ul>
-      </nav>
-    </header>
-    <main>
-      <img src="./img/soluciones/contacto/contacto-banner.jpg" alt="" class="banner" />
-      <div class="container">
-        <h1 class="titulo-contacto">Comuniquese con nosotros</h1>
-        <div class="contact-wrapper">
-          <div class="contact-form">
-            <h3>Nos comunicaremos con usted de la manera mas rapida posible</h3>
-            <form
-              action="https://formsubmit.co/info@bantarsoluciones.com"
-              method="POST"
-            >
-              <p>
-                <label for="fullname">Nombre Completo</label>
-                <input type="text" name="fullname" />
-              </p>
-              <p>
-                <label for="email">Correo Electronico</label>
-                <input type="email" name="email" />
-              </p>
-              <p>
-                <label for="phone">Telefono</label>
-                <input type="tel" name="phone" />
-              </p>
-              <p>
-                <label for="asunto">Asunto</label>
-                <input type="text" name="asunto" />
-              </p>
-              <p class="block">
-                <label for="mensaje">Mensaje</label>
-                <textarea name="mensaje" id="" rows="3"></textarea>
-              </p>
-              <p class="block block-2">
-                <button type="submit" value="Enviar">Enviar</button>
-              </p>
-            </form>
-          </div>
+        <div class="portal-bar__brands">
+          <a href="./inicio-bantar.html" class="portal-bar__brand portal-bar__brand--active">Bantar Soluciones</a>
+          <span class="portal-bar__sep">|</span>
+          <a href="./inicio-belleza.html" class="portal-bar__brand">Bantar Belleza</a>
         </div>
       </div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="header__container">
+        <a href="./inicio-bantar.html" class="header__logo">
+          <img src="./img/logos/logo-bantars-inicio.svg" alt="Bantar Soluciones" class="header__logo-img" />
+        </a>
+
+        <button class="header__burger" id="burger-btn" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="header__nav" id="main-nav">
+          <ul class="header__nav-list">
+            <li><a href="./inicio-bantar.html" class="header__nav-link">Inicio</a></li>
+            <li><a href="./productos.html"      class="header__nav-link">Productos</a></li>
+            <li><a href="./nosotros.html"        class="header__nav-link">Nosotros</a></li>
+            <li><a href="./contacto.html"        class="header__nav-link header__nav-link--active">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== MENÚ MÓVIL OVERLAY ===== -->
+    <div class="mobile-menu" id="mobile-menu">
+      <button class="mobile-menu__close" id="mobile-menu-close" aria-label="Cerrar menú">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="mobile-menu__logo">
+        <a href="./inicio-bantar.html">
+          <img src="./img/logos/logo-bantars-inicio.svg" alt="Bantar Soluciones" class="mobile-menu__logo-img" />
+        </a>
+      </div>
+
+      <nav class="mobile-menu__nav">
+        <ul class="mobile-menu__list">
+          <li><a href="./inicio-bantar.html" class="mobile-menu__link">Inicio</a></li>
+          <li><a href="./productos.html"      class="mobile-menu__link">Productos</a></li>
+          <li><a href="./nosotros.html"        class="mobile-menu__link">Nosotros</a></li>
+          <li><a href="./contacto.html"        class="mobile-menu__link mobile-menu__link--active">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-menu__contact">
+        <span class="mobile-menu__contact-link">Calle 93b # 17 - 12<br/>Bogotá, Colombia</span>
+        <a href="mailto:info@bantarsoluciones.com" class="mobile-menu__contact-link">info@bantarsoluciones.com</a>
+        <a href="tel:+573108781964"                class="mobile-menu__contact-link">+57 310 8781964</a>
+      </div>
+    </div>
+
+    <main>
+
+      <!-- ===== HERO BANNER ===== -->
+      <section class="contacto-hero">
+        <div class="contacto-hero__bg" aria-hidden="true">
+          <img src="./img/soluciones/contacto/contacto-banner.png" alt="" class="contacto-hero__img" />
+          <div class="contacto-hero__overlay"></div>
+        </div>
+        <div class="contacto-hero__content">
+          <h1 class="contacto-hero__title">Contacto</h1>
+          <div class="contacto-hero__line"></div>
+        </div>
+      </section>
+
+      <!-- ===== CUERPO PRINCIPAL ===== -->
+      <section class="contacto-main">
+        <div class="container">
+          <div class="contacto-card">
+
+            <!-- ── PANEL IZQUIERDO: Información de contacto ── -->
+            <div class="contact-panel">
+              <div class="contact-panel__accent"></div>
+
+              <div class="contact-info">
+
+                <!-- Dirección -->
+                <div class="contact-info__item">
+                  <div class="contact-info__icon" aria-hidden="true">
+                    <!-- Location pin — trazo fino -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 2C8.69 2 6 4.69 6 8c0 5.25 6 13 6 13s6-7.75 6-13c0-3.31-2.69-6-6-6z"/>
+                      <circle cx="12" cy="8" r="2.2"/>
+                    </svg>
+                  </div>
+                  <div class="contact-info__text">
+                    <span class="contact-info__label">Dirección</span>
+                    <span class="contact-info__value">Calle 93b # 17 - 12 - Of 204</span>
+                    <span class="contact-info__value">Bogotá, Colombia</span>
+                  </div>
+                </div>
+
+                <div class="contact-info__divider"></div>
+
+                <!-- Teléfono -->
+                <div class="contact-info__item">
+                  <div class="contact-info__icon" aria-hidden="true">
+                    <!-- Phone — trazo fino -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.24c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1C9.6 21 3 14.4 3 6a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.25 1l-2.22 2.22z"/>
+                    </svg>
+                  </div>
+                  <div class="contact-info__text">
+                    <span class="contact-info__label">Teléfono</span>
+                    <a href="tel:+573108781964" class="contact-info__value contact-info__value--link">+57 310 878 1964</a>
+                  </div>
+                </div>
+
+                <div class="contact-info__divider"></div>
+
+                <!-- Correo -->
+                <div class="contact-info__item">
+                  <div class="contact-info__icon" aria-hidden="true">
+                    <!-- Envelope — trazo fino -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="2" y="4" width="20" height="16" rx="2"/>
+                      <polyline points="2,4 12,13 22,4"/>
+                    </svg>
+                  </div>
+                  <div class="contact-info__text">
+                    <span class="contact-info__label">Correo</span>
+                    <a href="mailto:info@bantarsoluciones.com" class="contact-info__value contact-info__value--link">info@bantarsoluciones.com</a>
+                  </div>
+                </div>
+
+                <div class="contact-info__divider"></div>
+
+                <!-- Horario -->
+                <div class="contact-info__item">
+                  <div class="contact-info__icon" aria-hidden="true">
+                    <!-- Clock — trazo fino -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="9"/>
+                      <polyline points="12,7 12,12 15.5,14.5"/>
+                    </svg>
+                  </div>
+                  <div class="contact-info__text">
+                    <span class="contact-info__label">Horario</span>
+                    <span class="contact-info__value">Lunes a Viernes</span>
+                    <span class="contact-info__value">8:00<sup>AM</sup> – 5:00<sup>PM</sup></span>
+                  </div>
+                </div>
+
+              </div>
+
+              <p class="contact-panel__note">
+                Respondemos solicitudes en menos de <em>24&nbsp;horas</em> hábiles.
+              </p>
+            </div>
+
+            <!-- ── PANEL DERECHO: Formulario ── -->
+            <div class="contact-form-panel">
+              <form class="contact-form" id="contact-form" novalidate>
+
+                <!-- Fila 1: Nombre + Apellido -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="nombre">Primer Nombre <span class="form-required">*</span></label>
+                    <input class="form-input" type="text" id="nombre" name="nombre" placeholder="Primer Nombre" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="apellido">Apellido <span class="form-required">*</span></label>
+                    <input class="form-input" type="text" id="apellido" name="apellido" placeholder="Apellido" required />
+                  </div>
+                </div>
+
+                <!-- Fila 2: Correo + Teléfono -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="correo">Correo <span class="form-required">*</span></label>
+                    <input class="form-input" type="email" id="correo" name="correo" placeholder="tucorreo@email.com" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="telefono">Teléfono</label>
+                    <input class="form-input" type="tel" id="telefono" name="telefono" placeholder="+57 000 000 0000" />
+                  </div>
+                </div>
+
+                <!-- Fila 3: Empresa + ¿Cómo ayudamos? -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="empresa">Empresa y/o hotel <span class="form-required">*</span></label>
+                    <input class="form-input" type="text" id="empresa" name="empresa" placeholder="Nombre del hotel o empresa" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="ayuda">¿Cómo te podemos ayudar?</label>
+                    <div class="form-select-wrap">
+                      <select class="form-select" id="ayuda" name="ayuda">
+                        <option value="" disabled selected>Selecciona una opción</option>
+                        <option value="cotizacion">Cotización</option>
+                        <option value="pregunta">Pregunta general</option>
+                        <option value="soporte">Soporte técnico</option>
+                        <option value="pedido">Pedido / Compra</option>
+                        <option value="alianza">Alianza comercial</option>
+                        <option value="otro">Otro</option>
+                      </select>
+                      <svg class="form-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Fila 4: Tipo de tarjeta (full width) -->
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="tipo-tarjeta">Tipo de tarjeta <span class="form-required">*</span></label>
+                  <div class="form-select-wrap">
+                    <select class="form-select" id="tipo-tarjeta" name="tipo-tarjeta" required>
+                      <option value="" disabled selected>Selecciona el tipo de tarjeta</option>
+                      <option value="rfid">Tarjeta RFID / Proximidad</option>
+                      <option value="madera">Tarjeta de madera</option>
+                      <option value="generica">Tarjeta genérica</option>
+                      <option value="personalizada">Tarjeta personalizada</option>
+                      <option value="asesoria">No sé / necesito asesoría</option>
+                      <option value="otro">Otro</option>
+                    </select>
+                    <svg class="form-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Fila 5: Descripción (full width) -->
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="descripcion">Descripción <span class="form-required">*</span></label>
+                  <textarea class="form-textarea" id="descripcion" name="descripcion" placeholder="Cuéntanos sobre tu necesidad o proyecto..." rows="4" required></textarea>
+                </div>
+
+                <!-- Botón -->
+                <div class="form-submit">
+                  <button type="submit" class="btn btn--orange" id="form-submit-btn">
+                    <span id="btn-text">Enviar</span>
+                    <svg id="btn-spinner" class="btn-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="display:none;width:18px;height:18px;">
+                      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Mensaje de estado -->
+                <div id="form-message" class="form-message" style="display:none;"></div>
+
+              </form>
+            </div>
+
+          </div><!-- /.contacto-card -->
+        </div><!-- /.container -->
+      </section>
+
     </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer__top-line"></div>
+      <div class="footer__container">
+
+        <div class="footer__logo">
+          <a href="./inicio-bantar.html">
+            <img src="./img/logos/logo-bantars-inicio.svg" alt="Bantar Soluciones" class="footer__logo-img" />
+          </a>
+        </div>
+
+        <div class="footer__contact">
+          <div class="footer__contact-item">
+            <svg class="footer__contact-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#555" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            <a href="mailto:info@bantarsoluciones.com" class="footer__contact-link">info@bantarsoluciones.com</a>
+          </div>
+          <div class="footer__contact-item">
+            <svg class="footer__contact-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#555" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C9.61 21 3 14.39 3 6a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+            </svg>
+            <a href="tel:+573108781964" class="footer__contact-link">+57 310 8781964</a>
+          </div>
+          <div class="footer__contact-item">
+            <svg class="footer__contact-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#555" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+            </svg>
+            <span class="footer__contact-text">Calle 93b # 17 - 12</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <nav class="footer__nav">
+          <a href="./inicio-bantar.html" class="footer__nav-link">Inicio</a>
+          <a href="./productos.html"      class="footer__nav-link">Productos</a>
+          <a href="./nosotros.html"        class="footer__nav-link">Nosotros</a>
+          <a href="./contacto.html"        class="footer__nav-link">Contacto</a>
+        </nav>
+        <p class="footer__copy">&copy; 2026 Bantar Soluciones. Todos los derechos reservados</p>
+      </div>
+    </footer>
+
+    <!-- WhatsApp flotante -->
+    <a href="https://wa.me/573108781964?text=Hola%20Bantar%20Soluciones%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20y%20cotizaci%C3%B3n%20sobre%20sus%20tarjetas%20hoteleras." class="whatsapp-btn" target="_blank" rel="noreferrer noopener" aria-label="Contactar por WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="28" height="28">
+        <path fill="white" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+
+    <script>
+      // ── Mobile nav ──────────────────────────────────────────────
+      const burgerBtn       = document.getElementById('burger-btn');
+      const mobileMenu      = document.getElementById('mobile-menu');
+      const mobileMenuClose = document.getElementById('mobile-menu-close');
+
+      burgerBtn.addEventListener('click', () => {
+        burgerBtn.classList.toggle('header__burger--active');
+        mobileMenu.classList.toggle('mobile-menu--open');
+        document.body.classList.toggle('no-scroll');
+      });
+      mobileMenuClose.addEventListener('click', () => {
+        burgerBtn.classList.remove('header__burger--active');
+        mobileMenu.classList.remove('mobile-menu--open');
+        document.body.classList.remove('no-scroll');
+      });
+
+      // ── EmailJS ─────────────────────────────────────────────────
+      // PASO 1 — Registrate en https://www.emailjs.com (gratis)
+      // PASO 2 — Crea un Email Service conectado a info@bantarsoluciones.com
+      // PASO 3 — Crea un Email Template usando las variables indicadas abajo
+      // PASO 4 — Reemplaza los 3 valores de abajo con los de tu cuenta
+
+      const EMAILJS_PUBLIC_KEY  = 'TU_PUBLIC_KEY';     // Account > API Keys
+      const EMAILJS_SERVICE_ID  = 'TU_SERVICE_ID';     // Email Services > Service ID
+      const EMAILJS_TEMPLATE_ID = 'TU_TEMPLATE_ID';    // Email Templates > Template ID
+
+      // Variables disponibles en tu template de EmailJS:
+      //   {{nombre}}       → Primer nombre
+      //   {{apellido}}     → Apellido
+      //   {{correo}}       → Email del remitente  (usar como Reply-To)
+      //   {{telefono}}     → Teléfono
+      //   {{empresa}}      → Empresa y/o hotel
+      //   {{ayuda}}        → Cómo podemos ayudar
+      //   {{tipo_tarjeta}} → Tipo de tarjeta
+      //   {{descripcion}}  → Mensaje / descripción
+
+      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+      document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const btn      = document.getElementById('form-submit-btn');
+        const btnText  = document.getElementById('btn-text');
+        const spinner  = document.getElementById('btn-spinner');
+        const msgBox   = document.getElementById('form-message');
+
+        // Estado: enviando
+        btn.disabled      = true;
+        btnText.textContent = 'Enviando…';
+        spinner.style.display = 'inline-block';
+        msgBox.style.display  = 'none';
+        msgBox.className      = 'form-message';
+
+        // Construir parámetros que coincidan con tu template
+        const templateParams = {
+          nombre:       document.getElementById('nombre').value.trim(),
+          apellido:     document.getElementById('apellido').value.trim(),
+          correo:       document.getElementById('correo').value.trim(),
+          telefono:     document.getElementById('telefono').value.trim() || '—',
+          empresa:      document.getElementById('empresa').value.trim(),
+          ayuda:        document.getElementById('ayuda').value || 'No especificado',
+          tipo_tarjeta: document.getElementById('tipo-tarjeta').value || 'No especificado',
+          descripcion:  document.getElementById('descripcion').value.trim(),
+        };
+
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+          .then(() => {
+            // Éxito
+            btnText.textContent     = '¡Enviado!';
+            spinner.style.display   = 'none';
+            btn.style.background    = '#14a14a';
+
+            msgBox.textContent      = '✓ Mensaje enviado correctamente. Te responderemos pronto.';
+            msgBox.classList.add('form-message--success');
+            msgBox.style.display    = 'block';
+
+            this.reset();
+
+            setTimeout(() => {
+              btn.disabled          = false;
+              btnText.textContent   = 'Enviar';
+              btn.style.background  = '';
+            }, 4000);
+          })
+          .catch((err) => {
+            // Error
+            console.error('EmailJS error:', err);
+            btnText.textContent   = 'Enviar';
+            spinner.style.display = 'none';
+            btn.disabled          = false;
+
+            msgBox.textContent    = '✗ Hubo un problema al enviar. Por favor intenta de nuevo o escríbenos a info@bantarsoluciones.com';
+            msgBox.classList.add('form-message--error');
+            msgBox.style.display  = 'block';
+          });
+      });
+    </script>
+
   </body>
 </html>
